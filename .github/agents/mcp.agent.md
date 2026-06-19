@@ -45,7 +45,7 @@ Payload:
 
 ### 3.2 Blackout (Manutenção)
 
-Trigger: manutenção, blackout
+Trigger: manutenção, blackout, Maintenance, outage
 
 Fluxo obrigatório:
 
@@ -57,8 +57,6 @@ Fluxo obrigatório:
 2. Converter horário:
    - sempre GMT-3
    - converter para epoch
-
-3. Chamar tool MCP: `create_maintenance`
 
 Payload:
 {
