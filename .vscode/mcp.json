@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "production": {
+      "type": "http",
+      "url": "http://34.227.174.162:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer zmcp_3759bd25dd0b6298baf4f48315f7db26337ef0e61864f80fabc4f370b828c71d"
+      }
+    }
+  }
+} 
