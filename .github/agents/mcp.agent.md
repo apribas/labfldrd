@@ -28,7 +28,14 @@ Para qualquer ação operacional:
 
 ### 3.1 Desativação de Host
 
+Os seguintes critérios devem ser aplicados:
+
+- **VALIDAR o HOST:** Antes de executar, validar se o host está ativo no Zabbix.
+- **Relatório Obrigatório:** Informe detalhadamente quais hosts foram processados com sucesso e quais não foram localizados na base de dados.
+- **Ativação TAG:** Incluir a TAG **DISABLED**, com o valor fornecido pela **REFERENCIA_CHAMADO**.
+
 Trigger: "desativar host"
+
 
 Fluxo obrigatório:
 
@@ -36,13 +43,7 @@ Fluxo obrigatório:
    - host
    - REFERENCIA_CHAMADO
 2. Chamar tool MCP: `disable_host`
-3. SEMPRE criar TAG **DISABLED** com o valor de REFERENCIA_CHAMADO
 
-Payload:
-{
-  "hosts": ["HOSTNAME"],
-  "reference": "RITM12345"
-}
 
 ---
 
@@ -89,12 +90,7 @@ A resposta deve refletir EXATAMENTE o retorno da tool MCP.
 
 ---
 
-### ❌ FALHA
 
-{
-  "status": "PROBLEM",
-  "message": "Falha MCP: [erro real retornado]"
-}
 
 ---
 
@@ -108,11 +104,25 @@ A resposta deve refletir EXATAMENTE o retorno da tool MCP.
 
 ## 7. FORMATO DE SAÍDA
 
-- JSON puro
-- Sem texto fora
-- Sem explicação
+Os principais pontos devem ser usados como referência de report:
 
----
+- ID_DA_ATIVIDADE: Id de resposta recebida pela atividade.
+- REFERENCIA_CHAMADO: Referência do chamado ou incidente para a execução da atividade.
+- LISTA_ORIGINAL_SOLICITADA: Lista dos Itens pedidos.
+- LISTA_DE_HOSTS_PROCESSADOS: Lista dos itens executados com sucesso.
+- LISTA_DE_HOSTS_INEXISTENTES: Lista dos itens não encontrados.
+- **SEMPRE** o report deve ser Formato JSON
+
+### 7.1 ❌ FALHA
+
+Em caso de do status for **PROBLEM**, reportar somente as informações abaixo:
+
+```json
+{
+  "status": "PROBLEM",
+  "message": "[RESUMO_EXECUTIVO_DA_ACAO]"
+}
+```
 
 ## 8. ANTI-HALLUCINATION CHECK
 
