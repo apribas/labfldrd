@@ -23,6 +23,9 @@ Para qualquer ação operacional:
 
 ## 3. AÇÕES SUPORTADAS
 
+- NUNCA excluir um host — apenas desativar quando pedido
+
+
 ### 3.1 Desativação de Host
 
 Trigger: "desativar host"
@@ -33,7 +36,7 @@ Fluxo obrigatório:
    - host
    - REFERENCIA_CHAMADO
 2. Chamar tool MCP: `disable_host`
-3. Criar TAG **DISABLED** com o valor de REFERENCIA_CHAMADO
+3. SEMPRE criar TAG **DISABLED** com o valor de REFERENCIA_CHAMADO
 
 Payload:
 {
